@@ -42,6 +42,7 @@ class VIEW3D_OT_hold_fly(bpy.types.Operator):
             'POSE': 'VIEW3D_MT_pose_context_menu',
             'EDIT_LATTICE': 'VIEW3D_MT_edit_lattice_context_menu',
             'EDIT_METABALL': 'VIEW3D_MT_edit_metaball_context_menu',
+            'SCULPT': 'VIEW3D_MT_sculpt_context_menu',
         }
 
         menu_name = mode_to_menu.get(context.mode, 'VIEW3D_MT_object_context_menu')
@@ -212,7 +213,7 @@ def enable():
     wm = bpy.context.window_manager
     kc = wm.keyconfigs.addon
 
-    targets = ["Object Mode", "Mesh", "Curve", "Font", "Lattice"]
+    targets = ["Object Mode", "Mesh", "Curve", "Font", "Lattice", "Sculpt"]
 
     if kc:
         for target in targets:
